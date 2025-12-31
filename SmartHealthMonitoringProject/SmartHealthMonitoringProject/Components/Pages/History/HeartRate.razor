@@ -1,0 +1,243 @@
+﻿@page "/history/heartrate"
+@inject HealthDataService HealthService
+@inject NavigationManager Navigation
+@using SmartHealthMonitoringProject.Components.Layout
+@using SmartHealthMonitoringProject.Models
+@using SmartHealthMonitoringProject.Services
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-8">
+    <MudText Typo="Typo.h3" Align="Align.Center" Class="mb-8" Style="font-weight: 800; color: #0D47A1;">
+        HISTORY OF HEALTH MEASUREMENTS
+    </MudText>
+        <MudGrid Spacing="4" Class="mb-8">
+            <!-- GIÁ TRỊ HIỆN TẠI -->
+            <MudItem xs="12" sm="6" md="4">
+                <MudPaper Class="pa-6 text-center" Elevation="8" Style="background: linear-gradient(135deg, #ff5252, #f44336); color: white; border-radius: 16px;">
+                    <MudIcon Icon="@Icons.Material.Filled.Favorite" Size="Size.Large" />
+                    <MudText Typo="Typo.h4" Class="mt-3">@(currentData?.HeartRate ?? 0) bpm</MudText>
+                    <MudText Typo="Typo.subtitle1">Current Heart Rate</MudText>
+                </MudPaper>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="4">
+                <MudPaper Class="pa-6 text-center" Elevation="8" Style="background: linear-gradient(135deg, #2196f3, #1976d2); color: white; border-radius: 16px;">
+                    <MudIcon Icon="@Icons.Material.Filled.Bloodtype" Size="Size.Large" />
+                    <MudText Typo="Typo.h4" Class="mt-3">@(currentData?.SpO2 ?? 0) %</MudText>
+                    <MudText Typo="Typo.subtitle1">Current SpO2</MudText>
+                </MudPaper>
+            </MudItem>
+            <MudItem xs="12" sm="12" md="4">
+                <MudPaper Class="pa-6 text-center" Elevation="8" Style="background: linear-gradient(135deg, #ff9800, #ff5722); color: white; border-radius: 16px;">
+                    <MudIcon Icon="@Icons.Material.Filled.DeviceThermostat" Size="Size.Large" />
+                    <MudText Typo="Typo.h4" Class="mt-3">@(currentData?.Temperature.ToString("F1") ?? "0") °C</MudText>
+                    <MudText Typo="Typo.subtitle1">Current Temperature</MudText>
+                </MudPaper>
+            </MudItem>
+        </MudGrid>
+
+        <!-- BIỂU ĐỒ LỊCH SỬ -->
+        <MudPaper Elevation="4" Class="pa-6 mb-8" Style="border-radius: 16px;">
+            <MudText Typo="Typo.h6" Class="mb-4" Color="Color.Primary"><strong>Chart over time (last 24 hours)</strong></MudText>
+            <MudChart ChartType="ChartType.Line" ChartSeries="@Series"
+                      XAxisLabels="@XAxisLabels"
+                      Width="100%" Height="400px"
+                      ChartOptions="@ChartOptions" />
+        </MudPaper>
+
+        <!-- BẢNG DỮ LIỆU CHI TIẾT -->
+        <MudPaper Elevation="4" Class="pa-6" Style="border-radius: 16px;">
+            <MudText Typo="Typo.h6" Class="mb-4" Color="Color.Primary"><strong>Measurement Data List</strong></MudText>
+
+            <MudTable ServerData="ServerLoadData"
+                      Hover="true" Dense="true" Bordered="true" Striped="true"
+                      @ref="_table"
+                      Filter="new Func<HealthData, bool>(FilterFunc)"
+                      Elevation="6">
+                <ToolBarContent>
+                    <MudTextField @bind-Value="_searchString" Placeholder="Searching..." Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
+                    <MudSpacer />
+                    <MudIconButton Icon="@Icons.Material.Filled.Refresh" OnClick="ReloadTableAsync" />
+                </ToolBarContent>
+                <HeaderContent>
+                    <MudTh><MudTableSortLabel SortLabel="Timestamp" T="HealthData">Time</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortLabel="HeartRate" T="HealthData">Heart Rate (bpm)</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortLabel="SpO2" T="HealthData">SpO2 (%)</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortLabel="Temperature" T="HealthData">Temperature (°C)</MudTableSortLabel></MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd DataLabel="Timestamp">@context.Timestamp.ToString("dd/MM/yyyy HH:mm:ss")</MudTd>
+                    <MudTd DataLabel="HeartRate">
+                        <MudChip T="string" Color="@GetHeartRateColor(context.HeartRate)" Size="Size.Small">
+                            @context.HeartRate
+                        </MudChip>
+                    </MudTd>
+                    <MudTd DataLabel="SpO2">
+                        <MudChip T="string" Color="@GetSpO2Color(context.SpO2)" Size="Size.Small">
+                            @context.SpO2
+                        </MudChip>
+                    </MudTd>
+                    <MudTd DataLabel="Temperature">@context.Temperature.ToString("F1")</MudTd>
+                </RowTemplate>
+                <PagerContent>
+                    <MudTablePager PageSizeOptions="new int[] { 10, 15, 20 }" />
+                </PagerContent>
+            </MudTable>
+        </MudPaper>
+</MudContainer>
+
+@code {
+    private HealthData? currentData;
+    private string _searchString = "";
+    private MudTable<HealthData> _table = null!;
+
+    private List<ChartSeries> Series = new();
+    private string[] XAxisLabels = new string[0];
+    private ChartOptions ChartOptions = new();
+
+    private PeriodicTimer? _timer;
+    private CancellationTokenSource _cancellationTokenSource = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        currentData = await HealthService.GetLatestHealthDataAsync();
+        await LoadChartData();
+
+        _timer = new PeriodicTimer(TimeSpan.FromSeconds(10));
+        _ = Task.Run(async () =>
+        {
+            while (await _timer.WaitForNextTickAsync(_cancellationTokenSource.Token))
+            {
+                await UpdateData();
+            }
+        });
+    }
+
+    private async Task UpdateData()
+    {
+        try
+        {
+            currentData = await HealthService.GetLatestHealthDataAsync();
+            await LoadChartData();
+
+            if (_table != null)
+            {
+                await _table.ReloadServerData();
+            }
+
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (Exception ex)
+        {
+            // Log hoặc bỏ qua để không crash circuit
+            Console.WriteLine($"UpdateData error: {ex.Message}");
+        }
+    }
+
+    private async Task LoadChartData()
+    {
+        var historyData = await HealthService.GetHistoryAsync(24);
+
+        if (historyData == null || historyData.Count == 0)
+        {
+            Series = new List<ChartSeries>();
+            XAxisLabels = new string[0];
+            return;
+        }
+
+        Series = new List<ChartSeries>
+        {
+            new ChartSeries() { Name = "Heart Rate (bpm)", Data = historyData.Select(h => (double)h.HeartRate).ToArray() },
+            new ChartSeries() { Name = "SpO2 (%)", Data = historyData.Select(h => (double)h.SpO2).ToArray() },
+            new ChartSeries() { Name = "Temperature (°C)", Data = historyData.Select(h => h.Temperature).ToArray() }
+        };
+
+        XAxisLabels = historyData.Select(h => h.Timestamp.ToString("HH:mm")).ToArray();
+
+        ChartOptions = new ChartOptions
+        {
+            YAxisTicks = 10,
+            XAxisLines = true,
+            YAxisLines = true,
+            InterpolationOption = InterpolationOption.Straight
+        };
+    }
+
+    private bool FilterFunc(HealthData element) => Filter(element);
+
+    private bool Filter(HealthData element)
+    {
+        if (string.IsNullOrWhiteSpace(_searchString))
+            return true;
+
+        return element.HeartRate.ToString().Contains(_searchString, StringComparison.OrdinalIgnoreCase) ||
+               element.SpO2.ToString().Contains(_searchString, StringComparison.OrdinalIgnoreCase) ||
+               element.Temperature.ToString("F1").Contains(_searchString, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private async Task ReloadTableAsync()
+    {
+        try
+        {
+            if (_table != null)
+                await _table.ReloadServerData();
+        }
+        catch
+        {
+            // Bỏ qua lỗi reload
+        }
+    }
+
+    private async Task<TableData<HealthData>> ServerLoadData(TableState state, CancellationToken token)
+    {
+        var data = await HealthService.GetHistoryAsync(168);
+
+        // Sort
+        data = state.SortLabel switch
+        {
+            "Timestamp" => state.SortDirection == SortDirection.Ascending
+                ? data.OrderBy(h => h.Timestamp).ToList()
+                : data.OrderByDescending(h => h.Timestamp).ToList(),
+            "HeartRate" => state.SortDirection == SortDirection.Ascending
+                ? data.OrderBy(h => h.HeartRate).ToList()
+                : data.OrderByDescending(h => h.HeartRate).ToList(),
+            "SpO2" => state.SortDirection == SortDirection.Ascending
+                ? data.OrderBy(h => h.SpO2).ToList()
+                : data.OrderByDescending(h => h.SpO2).ToList(),
+            "Temperature" => state.SortDirection == SortDirection.Ascending
+                ? data.OrderBy(h => h.Temperature).ToList()
+                : data.OrderByDescending(h => h.Temperature).ToList(),
+            _ => data.OrderByDescending(h => h.Timestamp).ToList()
+        };
+
+        // Filter
+        if (!string.IsNullOrWhiteSpace(_searchString))
+        {
+            data = data.Where(FilterFunc).ToList();
+        }
+
+        var totalItems = data.Count;
+        var items = data.Skip(state.Page * state.PageSize).Take(state.PageSize).ToList();
+
+        return new TableData<HealthData> { TotalItems = totalItems, Items = items };
+    }
+
+    private Color GetHeartRateColor(int rate)
+    {
+        if (rate > 100 || rate < 60) return Color.Error;
+        if (rate > 90 || rate < 70) return Color.Warning;
+        return Color.Success;
+    }
+
+    private Color GetSpO2Color(int spo2)
+    {
+        if (spo2 < 95) return Color.Error;
+        return Color.Success;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        _cancellationTokenSource.Cancel();
+        _cancellationTokenSource.Dispose();
+        _timer?.Dispose();
+    }
+}

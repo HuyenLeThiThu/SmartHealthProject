@@ -1,0 +1,49 @@
+﻿@page "/history"
+@using SmartHealthMonitoring.Models
+@inject SmartHealthMonitoring.Services.HealthDataService HealthService
+
+<MudText Typo="Typo.h4" GutterBottom>
+    Measure History
+</MudText>
+
+<MudTable T="HealthRecord"
+          Items="records"
+          Hover="true"
+          Dense="true"
+          Striped="true">
+
+    <HeaderContent>
+        <MudTh>Time</MudTh>
+        <MudTh>Heart Rate</MudTh>
+        <MudTh>SpO₂</MudTh>
+        <MudTh>Temperature</MudTh>
+        <MudTh>Status</MudTh>
+    </HeaderContent>
+
+    <RowTemplate>
+        <MudTd>@context.Timestamp.ToString("dd/MM/yyyy HH:mm")</MudTd>
+        <MudTd>@context.HeartRate bpm</MudTd>
+        <MudTd>@context.SpO2 %</MudTd>
+        <MudTd>@context.Temperature °C</MudTd>
+        <MudTd>
+            @if (context.FallDetected)
+            {
+                <MudChip T="string" Color="Color.Error">Fall</MudChip>
+            }
+            else
+            {
+                <MudChip T="string" Color="Color.Success">Normal</MudChip>
+            }
+        </MudTd>
+    </RowTemplate>
+
+</MudTable>
+
+@code {
+    private List<HealthRecord> records = new();
+
+    protected override void OnInitialized()
+    {
+        records = HealthService.GetRecords();
+    }
+}

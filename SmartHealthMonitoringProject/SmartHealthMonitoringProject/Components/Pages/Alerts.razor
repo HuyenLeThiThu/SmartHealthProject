@@ -1,0 +1,150 @@
+﻿@page "/alerts"
+@using SmartHealthMonitoringProject.Services
+@inject HealthDataService HealthService
+@inject IJSRuntime JS
+@inject MudBlazor.ISnackbar Snackbar
+@using SmartHealthMonitoringProject.Models
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-8">
+    <MudText Typo="Typo.h3" Align="Align.Center" Class="mb-8" Style="font-weight: 800; color: #D32F2F;">
+        FALL DETECTION ALERTS & NOTIFICATIONS
+    </MudText>
+
+    <!-- NÚT MARK ALL AS READ -->
+    <MudStack Row Justify="Justify.Center" Class="mb-6">
+        <MudButton Variant="Variant.Filled" 
+                   Color="Color.Secondary" 
+                   StartIcon="@Icons.Material.Filled.DoneAll"
+                   OnClick="MarkAllAsReadAsync"
+                   Disabled="@(unreadAlerts.Count == 0)">
+            Mark All as Read (@unreadAlerts.Count unread)
+        </MudButton>
+    </MudStack>
+
+    <!-- BẢNG DANH SÁCH CẢNH BÁO -->
+    <MudPaper Elevation="6" Class="pa-6" Style="border-radius: 20px;">
+        <MudText Typo="Typo.h6" Class="mb-4" Color="Color.Error">
+            <strong>List of Fall Detection Alerts</strong>
+        </MudText>
+
+        <MudTable Items="@alerts" 
+                  Hover="true" Dense="true" Bordered="true" Striped="true"
+                  Elevation="6">
+            <HeaderContent>
+                <MudTh><MudTableSortLabel SortBy="new Func<FallAlert, object>(x => x.Timestamp)">Time</MudTableSortLabel></MudTh>
+                <MudTh>Message</MudTh>
+                <MudTh>Status</MudTh>
+                <MudTh>Action</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd DataLabel="Timestamp">@context.Timestamp.ToString("dd/MM/yyyy HH:mm:ss")</MudTd>
+                <MudTd DataLabel="Message">
+                    <MudText Color="Color.Error" Style="font-weight: 600;">
+                        @context.Message
+                    </MudText>
+                </MudTd>
+                <MudTd DataLabel="Status">
+                    <MudChip T="string" Color="@(context.IsRead? Color.Success: Color.Error)"
+                             Size="Size.Small"
+                             Variant="Variant.Filled">
+                        @(context.IsRead ? "Read" : "Unread")
+                    </MudChip>
+                </MudTd>
+                <MudTd DataLabel="Action">
+                    <MudButton Variant="Variant.Text" 
+                               Color="Color.Primary" 
+                               Size="Size.Small"
+                               OnClick="@(() => MarkAsReadAsync(context))"
+                               Disabled="@context.IsRead">
+                        Mark as Read
+                    </MudButton>
+                </MudTd>
+            </RowTemplate>
+            <NoRecordsContent>
+                <MudText Typo="Typo.body1" Color="Color.Info" Class="pa-8 text-center">
+                    No fall detection alerts recorded yet.
+                </MudText>
+            </NoRecordsContent>
+            <PagerContent>
+                <MudTablePager RowsPerPageString="Rows per page:" />
+            </PagerContent>
+        </MudTable>
+    </MudPaper>
+
+    <!-- Thông báo số lượng alert chưa đọc -->
+    @if (unreadAlerts.Count > 0)
+    {
+        <MudAlert Severity="Severity.Error" Class="mt-8" Variant="Variant.Filled">
+            <MudAlertTitle>
+                <MudIcon Icon="@Icons.Material.Filled.Warning" Class="mr-2" />
+                You have @unreadAlerts.Count unread fall alert(s)!
+            </MudAlertTitle>
+        </MudAlert>
+    }
+</MudContainer>
+
+@code {
+    private List<FallAlert> alerts = new();
+    private List<FallAlert> unreadAlerts = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAlerts();
+        // Cập nhật tự động mỗi 10 giây
+        var timer = new PeriodicTimer(TimeSpan.FromSeconds(10));
+        _ = Task.Run(async () =>
+        {
+            while (await timer.WaitForNextTickAsync())
+            {
+                await LoadAlerts();
+                await InvokeAsync(StateHasChanged);
+            }
+        });
+    }
+
+    private async Task LoadAlerts()
+    {
+        // Lấy tất cả alert, sắp xếp mới nhất trước
+        alerts = await HealthService.GetFallAlertsAsync(); 
+        alerts = alerts.OrderByDescending(a => a.Timestamp).ToList();
+
+        unreadAlerts = alerts.Where(a => !a.IsRead).ToList();
+
+        // Nếu có alert mới chưa đọc - hiện Snackbar + âm thanh
+        if (unreadAlerts.Count > previousUnreadCount)
+        {
+            Snackbar.Configuration.PositionClass = Defaults.Classes.Position.TopCenter;
+            Snackbar.Configuration.VisibleStateDuration = 10000;
+            Snackbar.Add("FALL DETECTED! Please check patient immediately!", Severity.Error, config =>
+            {
+                config.Icon = Icons.Material.Filled.WarningAmber;
+                config.BackgroundBlurred = true;
+                config.RequireInteraction = true;
+            });
+
+            // Phát âm thanh cảnh báo
+            await JS.InvokeVoidAsync("eval", "new Audio('https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3').play()");
+        }
+
+        previousUnreadCount = unreadAlerts.Count;
+    }
+
+    private int previousUnreadCount = 0;
+
+    private async Task MarkAsReadAsync(FallAlert alert)
+    {
+        if (!alert.IsRead)
+        {
+            alert.IsRead = true;
+            await HealthService.MarkAlertAsReadAsync(alert.Id);
+            await LoadAlerts();
+            StateHasChanged();
+        }
+    }
+
+    private async Task MarkAllAsReadAsync()
+    {
+        await HealthService.MarkAllAlertsAsReadAsync();
+        await LoadAlerts();
+    }
+}

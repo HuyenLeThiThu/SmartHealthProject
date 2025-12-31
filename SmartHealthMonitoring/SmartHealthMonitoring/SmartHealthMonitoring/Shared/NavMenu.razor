@@ -1,0 +1,32 @@
+﻿@using Microsoft.AspNetCore.Components.Routing
+@using MudBlazor
+
+<MudNavMenu Dense="true">
+
+    <!-- DASHBOARD -->
+    <MudNavLink Href="/" Match="NavLinkMatch.All"
+                Icon="@Icons.Material.Filled.Dashboard">
+        Dashboard
+    </MudNavLink>
+
+    <!-- MEASURE HISTORY -->
+    <MudNavLink Href="/history"
+                Icon="@Icons.Material.Filled.MonitorHeart">
+        Measure History
+    </MudNavLink>
+
+    <!-- NOTIFICATION -->
+    <MudNavLink Href="/notification"
+                Icon="@Icons.Material.Filled.NotificationsActive"
+                Match="NavLinkMatch.Prefix">
+        Notifications
+    </MudNavLink>
+
+    <!-- SYSTEM INFO -->
+    <MudNavLink Href="/about"
+                Icon="@Icons.Material.Filled.Info"
+                Match="NavLinkMatch.Prefix">
+        About 
+    </MudNavLink>
+
+</MudNavMenu>

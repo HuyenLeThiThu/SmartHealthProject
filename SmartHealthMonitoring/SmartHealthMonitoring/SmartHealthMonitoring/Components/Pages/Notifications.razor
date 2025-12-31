@@ -1,0 +1,30 @@
+﻿@page "/notification"
+
+<MudText Typo="Typo.h4" GutterBottom>
+    Notifications
+</MudText>
+
+<MudStack Spacing="3">
+
+    <!-- FALL ALERT -->
+    <MudAlert Severity="Severity.Error"
+              Variant="Variant.Filled"
+              Icon="@Icons.Material.Filled.Warning">
+        Fall detected at 10:32 AM – Immediate attention required!
+    </MudAlert>
+
+    <!-- HIGH HEART RATE -->
+    <MudAlert Severity="Severity.Warning"
+              Variant="Variant.Filled"
+              Icon="@Icons.Material.Filled.Favorite">
+        Abnormal heart rate detected!
+    </MudAlert>
+
+    <!-- SOS -->
+    <MudAlert Severity="Severity.Error"
+              Variant="Variant.Filled"
+              Icon="@Icons.Material.Filled.Emergency">
+        SOS button pressed by user!
+    </MudAlert>
+
+</MudStack>

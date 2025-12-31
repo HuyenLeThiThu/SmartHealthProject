@@ -1,0 +1,105 @@
+﻿@page "/"
+@using SmartHealthMonitoringProject.Components.Layout
+@using SmartHealthMonitoringProject.Services
+@layout MainLayout
+@inject NavigationManager Navigation
+@inject MqttService MqttService
+@inject IJSRuntime JS
+
+<MudContainer MaxWidth="MaxWidth.False" Class="mt-12 pb-12">
+    <!-- HEADER: LOGO TRƯỜNG + LOGO LAB -->
+    <MudGrid Justify="Justify.Center" AlignItems="AlignItems.Center" Class="my-8">
+
+        <MudItem xs="4" sm="3" md="2" lg="2" Class="d-flex justify-center justify-sm-start pa-4">
+            <img src="images/IS logo.png"
+                 alt="International School, Vietnam National University Hanoi"
+                 style="height: 140px; width: auto; filter: drop-shadow(0 4px 16px rgba(0,0,0,0.12));"
+                 class="hover:scale-105 transition-all duration-300" />
+        </MudItem>
+
+        <!-- Spacer giữa -->
+        <MudItem xs="4" sm="6" md="7" lg="8" Class="d-none d-sm-flex"></MudItem>
+
+        <MudItem xs="4" sm="3" md="2" lg="2" Class="d-flex justify-center justify-sm-end pa-4">
+            <img src="images/ISI Lab logo.png"
+                 alt="ISI Lab - Intelligent System and IoT Lab"
+                 style="height: 110px; width: auto; filter: drop-shadow(0 4px 16px rgba(0,0,0,0.12));"
+                 class="hover:scale-105 transition-all duration-300" />
+        </MudItem>
+    </MudGrid>
+
+    <!-- Divider gradient đẹp -->
+    <div class="d-flex justify-center mb-12">
+        <MudDivider Class="mx-auto"
+                    Style="width: 80%; max-width: 600px; height: 4px;
+                           background: linear-gradient(90deg, transparent 0%, #1976d2 30%, #c62828 70%, transparent 100%);
+                           border-radius: 2px;" />
+    </div>
+
+    <!-- TIÊU ĐỀ ĐỒ ÁN & THÔNG TIN -->
+    <MudPaper Elevation="6" Class="pa-10 mx-auto my-12" Style="max-width: 1000px; border-radius: 20px; background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%); border-left: 6px solid #1976d2;">
+        <MudText Typo="Typo.h5" Align="Align.Center" Class="mb-8" Color="Color.Primary">
+            <strong>Graduation Project</strong>
+        </MudText>
+        <MudText Typo="Typo.h6" Align="Align.Center" Class="mb-10" Style="font-style: italic;">
+            Research and Design of Remote Health Monitoring System Using IoT Technology
+        </MudText>
+
+        <MudGrid Spacing="6">
+            <MudItem xs="12" md="6">
+                <MudText Typo="Typo.subtitle1"><strong>Student:</strong></MudText>
+                <MudText Typo="Typo.body1" Class="ml-4">
+                    Le Thi Thu Huyen<br />
+                    Student ID: 21070198<br />
+                    Major: Automation and Informatics
+                </MudText>
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudText Typo="Typo.subtitle1"><strong>Supervisor:</strong></MudText>
+                <MudText Typo="Typo.body1" Class="ml-4">
+                    Ph.D. Nguyen Dang Khoa<br />
+                    Faculty of Engineering and Technology
+                </MudText>
+            </MudItem>
+            <MudItem xs="12">
+                <MudText Typo="Typo.subtitle1" Align="Align.Center"><strong>Academic Year: 2025 - 2026</strong></MudText>
+            </MudItem>
+        </MudGrid>
+    </MudPaper>
+
+    <!-- QUICK ACTION BUTTONS -->
+    <MudStack Row Spacing="8" Justify="Justify.Center" Class="my-12">
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   Size="Size.Large"
+                   StartIcon="@Icons.Material.Filled.MonitorHeart"
+                   OnClick="@(() => Navigation.NavigateTo("/history/heartrate"))"
+                   Class="px-10 py-5 rounded-xl shadow-2xl"
+                   Style="text-transform: none; font-size: 1.2rem; font-weight: 600;">
+            View Health Data History
+        </MudButton>
+
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Error"
+                   Size="Size.Large"
+                   StartIcon="@Icons.Material.Filled.NotificationsActive"
+                   OnClick="@(() => Navigation.NavigateTo("/alerts"))"
+                   Class="px-10 py-5 rounded-xl shadow-2xl"
+                   Style="text-transform: none; font-size: 1.2rem; font-weight: 600;">
+            View Fall Alerts & Notifications
+        </MudButton>
+    </MudStack>
+
+    <!-- Footer nhỏ -->
+    <MudText Typo="Typo.body2" Align="Align.Center" Color="Color.Dark" Class="mt-16">
+        International School - Vietnam National University Hanoi © 2025-2026
+    </MudText>
+</MudContainer>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        // Khởi động MQTT khi trang chủ load (circuit đã sẵn sàng)
+        await MqttService.StartAsync();
+    }
+}

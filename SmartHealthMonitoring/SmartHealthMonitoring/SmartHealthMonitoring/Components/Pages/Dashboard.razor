@@ -1,0 +1,85 @@
+﻿@page "/"
+@layout MainLayout
+
+<MudContainer MaxWidth="MaxWidth.False" Class="mt-12 pb-12">
+    <!-- HEADER: LOGO TRƯỜNG + LOGO LAB -->
+    <MudGrid Justify="Justify.Center" AlignItems="AlignItems.Center" Class="my-8">
+        
+        <MudItem xs="4" sm="3" md="2" lg="2" Class="d-flex justify-center justify-sm-start pa-4">
+            <img src="images/IS logo.png"
+                 alt="International School, Vietnam National University Hanoi"
+                 style="height: 140px; width: auto; filter: drop-shadow(0 4px 16px rgba(0,0,0,0.12));"
+                 class="hover:scale-105 transition-all duration-300" />
+        </MudItem>
+
+        <!-- Spacer giữa -->
+        <MudItem xs="4" sm="6" md="7" lg="8" Class="d-none d-sm-flex"></MudItem>
+
+        <MudItem xs="4" sm="3" md="2" lg="2" Class="d-flex justify-center justify-sm-end pa-4">
+            <img src="images/ISI Lab logo.png"
+                 alt="ISI Lab - Intelligent System and IoT Lab"
+                 style="height: 110px; width: auto; filter: drop-shadow(0 4px 16px rgba(0,0,0,0.12));"
+                 class="hover:scale-105 transition-all duration-300" />
+        </MudItem>
+    </MudGrid>
+
+    <!-- Divider gradient đẹp -->
+    <div class="d-flex justify-center mb-12">
+        <MudDivider Class="mx-auto"
+                    Style="width: 600px; height: 3px;
+                           background: linear-gradient(90deg, transparent 0%, #1976d2 30%, #c62828 70%, transparent 100%);
+                           border-radius: 2px;" />
+    </div>
+
+    <!-- PROJECT INFORMATION -->
+    <MudPaper Elevation="4" Class="pa-8 mx-auto my-10" Style="max-width: 900px; border-radius: 16px; background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);">
+        <MudText Typo="Typo.h5" Align="Align.Center" Class="mb-6" Color="Color.Primary">
+            <strong>Graduation Project: Research and Design of Remote Health Monitoring System for people using IoT Technology</strong>
+        </MudText>
+
+        <MudGrid Spacing="4">
+            <MudItem xs="12" md="6">
+                <MudText Typo="Typo.subtitle1"><strong>Student:</strong></MudText>
+                <MudText Typo="Typo.body1" Class="ml-4">
+                    Le Thi Thu Huyen - ID: 21070198<br />
+                </MudText>
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudText Typo="Typo.subtitle1"><strong>Supervisor:</strong></MudText>
+                <MudText Typo="Typo.body1" Class="ml-4">
+                    Ph.D Nguyen Dang Khoa<br />
+                </MudText>
+            </MudItem>
+            <MudItem xs="12">
+                <MudText Typo="Typo.subtitle1"><strong>Academic Year:</strong></MudText>
+                <MudText Typo="Typo.body1" Class="ml-4">
+                    2025 - 2026
+                </MudText>
+            </MudItem>
+        </MudGrid>
+    </MudPaper>
+
+    <!-- QUICK ACTION BUTTONS -->
+    <MudStack Row Spacing="6" Justify="Justify.Center" Class="my-10">
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   Size="Size.Large"
+                   StartIcon="@Icons.Material.Filled.MonitorHeart"
+                   Href="/history/heart-rate"
+                   Class="px-8 py-4"
+                   Style="text-transform: none; font-size: 1.1rem;">
+            <strong>View Health Data</strong>
+        </MudButton>
+
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Error"
+                   Size="Size.Large"
+                   StartIcon="@Icons.Material.Filled.NotificationsActive"
+                   Href="/notification"
+                   Class="px-8 py-4"
+                   Style="text-transform: none; font-size: 1.1rem;">
+            <strong>View Alerts & Notifications</strong>
+        </MudButton>
+    </MudStack>
+
+</MudContainer>

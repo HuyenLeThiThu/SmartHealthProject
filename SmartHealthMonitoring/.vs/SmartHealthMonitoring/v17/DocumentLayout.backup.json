@@ -1,0 +1,276 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\components\\pages\\dashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\components\\pages\\dashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\components\\pages\\error.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\components\\pages\\error.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\shared\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\shared\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\shared\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\shared\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\components\\pages\\notifications.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\components\\pages\\notifications.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\services\\healthdataservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\services\\healthdataservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\models\\healthrecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\models\\healthrecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\components\\pages\\measurehistory.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\components\\pages\\measurehistory.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\data\\healthdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\data\\healthdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|d:\\datn\\thamkhao\\smarthealthmonitoring\\smarthealthmonitoring\\smarthealthmonitoring\\components\\pages\\about.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02073DAD-AFD6-4D41-A6EA-137A8F4868FC}|SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj|solutionrelative:smarthealthmonitoring\\smarthealthmonitoring\\components\\pages\\about.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 12,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Properties\\launchSettings.json",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-30T08:11:40.634Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SmartHealthMonitoring",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-12-30T08:11:33.68Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "App.razor",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\App.razor",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\App.razor",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\App.razor",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\App.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T07:49:36.634Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Error.razor",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\Error.razor",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\Error.razor",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\Error.razor",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\Error.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T07:45:59.839Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\_Imports.razor",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\_Imports.razor",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\_Imports.razor",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\_Imports.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T07:40:22.989Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Program.cs",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Program.cs",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Program.cs",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Program.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T07:39:02.184Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SmartHealthMonitoring.csproj",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-12-30T07:37:31.718Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "HealthDataService.cs",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Services\\HealthDataService.cs",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Services\\HealthDataService.cs",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Services\\HealthDataService.cs",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Services\\HealthDataService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T07:27:54.454Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "HealthRecord.cs",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Models\\HealthRecord.cs",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Models\\HealthRecord.cs",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Models\\HealthRecord.cs",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Models\\HealthRecord.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T07:21:50.731Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "HealthData.cs",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Data\\HealthData.cs",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Data\\HealthData.cs",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Data\\HealthData.cs",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Data\\HealthData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T07:21:46.551Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "About.razor",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\About.razor",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\About.razor",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\About.razor",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\About.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-29T15:04:19.492Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Shared\\NavMenu.razor",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Shared\\NavMenu.razor",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Shared\\NavMenu.razor",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Shared\\NavMenu.razor",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA8AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-29T14:51:54.042Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Dashboard.razor",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\Dashboard.razor",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\Dashboard.razor",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\Dashboard.razor",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\Dashboard.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-29T14:17:36.648Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Notifications.razor",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\Notifications.razor",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\Notifications.razor",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\Notifications.razor",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\Notifications.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-29T14:09:18.749Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "MeasureHistory.razor",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\MeasureHistory.razor",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\MeasureHistory.razor",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\MeasureHistory.razor",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Components\\Pages\\MeasureHistory.razor",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-29T14:08:58.173Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Shared\\MainLayout.razor",
+              "RelativeDocumentMoniker": "SmartHealthMonitoring\\SmartHealthMonitoring\\Shared\\MainLayout.razor",
+              "ToolTip": "D:\\DATN\\ThamKhao\\SmartHealthMonitoring\\SmartHealthMonitoring\\SmartHealthMonitoring\\Shared\\MainLayout.razor",
+              "RelativeToolTip": "SmartHealthMonitoring\\SmartHealthMonitoring\\Shared\\MainLayout.razor",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAABEAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T16:17:32.515Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

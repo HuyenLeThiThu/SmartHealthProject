@@ -1,0 +1,4 @@
+wwwroot\favicon.ico
+wwwroot\images\IS logo.png
+wwwroot\images\ISI Lab logo.png
+D:\DATN\ThamKhao\SmartHealthMonitoringProject\SmartHealthMonitoringProject\wwwroot\favicon.ico
